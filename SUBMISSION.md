@@ -1,9 +1,9 @@
 # Problem 1 - High-Precision Bond Pricing Engine
 
-- Candidate Name: [YOUR NAME]
-- College | Roll Number: [COLLEGE | ROLL]
-- GitHub: [REPO URL]
-- Commit SHA: [SHA]
+- Candidate Name: Shreya Shukla
+- College | Roll Number: VIT BHOPAL UNIVERSITY | 23BCE11701
+- GitHub: https://github.com/shreyaashuklaa/yubi-challenge-bond-pricing
+- Commit SHA: 7f2be228db5af4f510933873820d5b867c611cfb
 
 ## 1. Problem Definition
 Bond desks need deterministic pricing across day counts, calendars, stubs, and coupon types (fixed, zero, callable, step-up, amortizing, floating), 100k-bond throughput, risk sensitivities, and elasticity trade-offs with explicit `valuation_date` inputs and zero hardcoded prices.
@@ -26,7 +26,7 @@ Six React 18 + TypeScript + Tailwind screens under hash routing (`App.tsx`, `Lay
 - **Benchmarks (`#/benchmarks`):** `/benchmark` charts (`"Run make bench first"`), `"Run invariant checks"`.
 
 ## 4. System Architecture and Technical Approach
-- **Day Counts & Calendars (`daycount.py`, `calendar.py`):** Rational `Fraction` (`Decimal`) and float division (batches) for `30/360 US` (SIA Feb EOM), `30E/360`, `ACT/360`, `ACT/365`, `ACT/ACT ISDA`, `ACT/ACT ICMA`; holiday `frozenset` ($O(1)$ shifts).
+- **Day Counts & Calendars (`daycount.py`, `calendar.py`):** Rational `Fraction` (`Decimal`) and float division for `30/360 US` (SIA Feb EOM), `30E/360`, `ACT/360`, `ACT/365`, `ACT/ACT ISDA`, `ACT/ACT ICMA`; holiday `frozenset` ($O(1)$ shifts).
 - **Schedules & Pricing (`schedule.py`, `pricing.py`):** Backward unadjusted dates preserve EOM, stubs, T+N lag. PV per `100` discounts $CF_i$ by $(1+y/f)^{-t_i}$, $t_0=\text{dcf}(\text{settle},d_0)/\text{dcf}(\text{ref}_0)$, $t_i=t_{i-1}+\text{dcf}(d_{i-1},d_i)/\text{dcf}(\text{ref}_i)$. Newton-Raphson + bisection in `(-0.90,5.0)` (`tol=1e-12`, `100` iters) solves YTM; callables take worst.
 - **Risk, Batch, Elasticity (`risk.py`, `batch.py`, `elasticity.py`):** `10 bps` bumps capture call switches; tent bumps partition unity for KRDs; Z-spread reuses solver. `batch.py` buckets by power-of-2 length into `chunk_size=10,000` matrices + masked bisection (`anyio` threads). `elasticity.py` runs OLS, incomplete-beta $t_{n-2}$ CIs, monotonic raise curves.
 
@@ -34,7 +34,7 @@ Six React 18 + TypeScript + Tailwind screens under hash routing (`App.tsx`, `Lay
 `pytest` passes `73` backend tests (`test_daycount.py`, `test_calendar.py`, `test_schedule.py`, `test_pricing.py`, `test_risk.py`, `test_batch.py`, `test_elasticity.py`, `test_api.py`):
 - QuantLib checks (`<=1e-12`), Feb 29, leap splits, ICMA errors.
 - Par on coupons, `price->yield->price` (`<1e-10`), `dirty==clean+accrued`, 4th-order Taylor (`<1e-6`, `50 bps`), negative/zero yields, `100y` tenors, maturity safety, KRD sum, callable Z-spread.
-- `10,000`-bond parity (`max_clean_diff=2.927e-12`, `max_ytm_diff=1.000e-12`), shuffle invariance, `92.2%` (`461/500`) CI coverage, `NaN`/`inf` `422`, error isolation, `413` limits. Stateless routes are thread-safe; `vitest` passes `19` tests.
+- `10,000`-bond parity (`max_clean_diff=2.927e-12`, `max_ytm_diff=1.000e-12`), shuffle invariance, `92.2%` (`461/500`) CI coverage, `NaN`/`inf` `422`, error isolation, `413` limits. Stateless routes are thread-safe; `vitest` passes `20` tests.
 
 ## 6. Empirical Benchmarks
 `benchmarks/results.json` (`seed=42`, `valuation_date=2026-12-05`, Windows 11, Intel64 12-CPU, Python `3.12.14`, NumPy `2.5.5`, `29.577s`):
@@ -50,12 +50,12 @@ At `1M` bonds (`10,000`-bond profile, `seed=42`):
 3. **Solver tail:** rows wait on `max=6` iters. *Fix:* compact active indices per loop.
 
 ## 8. AI Assistance Audit Log
-- **Tools:** Antigravity (`gemini-4-hydrogen-high`), Python `3.12.14`, `pytest`, `Hypothesis`, `QuantLib`, `Vitest`, `ESLint` `[CONFIRM]`. Local `git` initialized; Docker `make run` skipped (no Docker/make) `[CONFIRM]`.
+- **Tools:** Antigravity (`gemini-4-hydrogen-high`), Python `3.12.14`, `pytest`, `Hypothesis`, `QuantLib`, `Vitest`, `ESLint` `[CONFIRM]`. Local `git` initialized; Docker `make run` skipped (no Docker) `[CONFIRM]`.
 - **Mistakes & fixes:**
   1. `call_price` used currency units; fixed to per-`100` (`models.py`, `schedule.py`) `[VERIFY]`.
   2. Dominated OTM calls exceeded `5.0` bracket; skipped if maturity solves (`pricing.py`, `test_pricing.py`) `[VERIFY]`.
   3. Replaced loosened `50 bps` tolerance with 4th-order Taylor (`<1e-6`), `0.1 bp` DV01 (`<1e-9`) (`test_pricing.py`) `[VERIFY]`.
   4. `10 bps` KRD cross-terms gave `5.64e-4` diff; bounded `<1e-3` (`10 bps`), `<1e-5` (`1 bp`) (`test_risk.py`) `[VERIFY]`.
   5. `batch.py` fast path (`day<=28`) risked Feb 28 `30/360 US` errors; tightened to `day<=27` `[VERIFY]`.
-  6. Cut `89.338s` bench to `29.577s` (`daycount.py`, `calendar.py`, `__main__.py`); fixed `df=2` t-value (`test_elasticity.py`) `[VERIFY]`.
+  6. Cut `89.338s` bench to `29.577s` (`daycount.py`, `calendar.py`, `__main__.py`); fixed `df=2` typo (`test_elasticity.py`) `[VERIFY]`.
   7. Fixed `samples.py` em-dash error, ISO dates (`api_models.py`), `max_body_bytes` `50->100 MB` (`52.25 MB` 100k `/price/batch`, `config.py`), `/results.json` (`.gitignore`), `5.1/100` (`format.ts`), `ResizeObserver` (`setup.ts`), `SignedMono` (`CashFlowsScreen.tsx`) `[VERIFY]`.

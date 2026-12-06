@@ -23,25 +23,27 @@ export function CashFlowChart({ rows }: CashFlowChartProps) {
 
   const data = rows.map((r) => ({
     date: r.adjusted_date,
-    coupon: Number(r.coupon_amount.toFixed(6)),
-    principal: Number(r.principal_amount.toFixed(6)),
+    pv: Number((r.pv ?? 0).toFixed(6)),
+    amount: Number(r.amount.toFixed(6)),
   }));
 
   return (
     <div className="w-full h-[240px]">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 8 }}>
+        <BarChart data={data} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
           <XAxis
             dataKey="date"
             tick={{ fontSize: 11, fill: "var(--muted)" }}
             stroke="var(--border)"
             minTickGap={24}
+            label={{ value: "Payment Date", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }}
           />
           <YAxis
             tick={{ fontSize: 11, fill: "var(--muted)" }}
             stroke="var(--border)"
-            width={56}
+            width={62}
+            label={{ value: "PV (/100)", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }}
           />
           <Tooltip
             formatter={(val: number, name: string) => [formatPrice(val), name]}
@@ -53,9 +55,8 @@ export function CashFlowChart({ rows }: CashFlowChartProps) {
               fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             }}
           />
-          <Legend wrapperStyle={{ fontSize: "12px" }} />
-          <Bar dataKey="coupon" name="Coupon (/100)" stackId="cf" fill="#1f5fbf" isAnimationActive={false} />
-          <Bar dataKey="principal" name="Principal (/100)" stackId="cf" fill="#4e79a7" isAnimationActive={false} />
+          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+          <Bar dataKey="pv" name="PV (/100)" fill="#1f5fbf" isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>

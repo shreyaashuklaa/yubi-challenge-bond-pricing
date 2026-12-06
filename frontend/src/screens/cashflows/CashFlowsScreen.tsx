@@ -187,9 +187,9 @@ export function CashFlowsScreen(props: CashFlowsScreenProps) {
             {visibleRows.length === 0 ? (
               <EmptyState message="No schedule periods to display." />
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
                 <table className="data-table">
-                  <thead>
+                  <thead className="sticky top-0 z-10">
                     <tr>
                       <th>#</th>
                       <th>Accrual Start</th>

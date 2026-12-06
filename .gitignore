@@ -6,4 +6,5 @@ __pycache__/
 frontend/node_modules/
 frontend/dist/
 /results.json
+*.tsbuildinfo
 .DS_Store

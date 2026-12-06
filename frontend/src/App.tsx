@@ -5,6 +5,7 @@ import { Layout, NAV_ITEMS, type NavTab } from "./components/Layout";
 import { EmptyState } from "./components/StatusViews";
 import { CashFlowsScreen } from "./screens/cashflows/CashFlowsScreen";
 import { PricerScreen } from "./screens/pricer/PricerScreen";
+import { RiskScreen } from "./screens/risk/RiskScreen";
 import type { BondTermSheet } from "./types/api";
 import { isValidIsoDate } from "./utils/validation";
 
@@ -112,6 +113,14 @@ export function App() {
         />
       ) : activeTab === "cashflows" ? (
         <CashFlowsScreen
+          termSheet={termSheet}
+          valuationDate={valuationDate}
+          ytmInput={ytm}
+          onChangeYtmInput={setYtm}
+          rateCurve={samplesQuery.data?.rate_curve ?? null}
+        />
+      ) : activeTab === "risk" ? (
+        <RiskScreen
           termSheet={termSheet}
           valuationDate={valuationDate}
           ytmInput={ytm}

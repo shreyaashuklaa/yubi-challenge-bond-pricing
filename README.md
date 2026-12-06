@@ -1,6 +1,78 @@
+<div align="center">
+
 # High-Precision Bond Pricing Engine
 
-A deterministic, high-throughput fixed-income analytics engine and web workbench built with Python 3.12, NumPy, Pydantic v2, FastAPI, and React 18. It implements institutional day-count fractions, JSON-backed holiday calendars, backward cash-flow schedules, a 34-digit `Decimal` reference pricer and yield solver, a chunked vectorized NumPy batch engine (100k+ bonds), risk analytics (effective duration/convexity, key-rate durations, Z-spread), and bond demand elasticity modeling.
+Deterministic fixed-income pricing, risk sensitivities, vectorized 100k-bond batch valuation, and demand elasticity modeling — wrapped in a **Ledger Paper** analytical workbench.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Railway-1d5c4a?style=for-the-badge)](https://bond-pricer-production.up.railway.app)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-1e2320?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-1d5c4a?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React 18](https://img.shields.io/badge/React_18-TypeScript-1e2320?style=for-the-badge&logo=react&logoColor=6fb59d)](https://react.dev/)
+
+**[Live App](https://bond-pricer-production.up.railway.app)** · **[API Docs (`/docs`)](https://bond-pricer-production.up.railway.app/docs)** · **[UI Preview](#ui-preview)** · **[Benchmarks](#measured-benchmarks)** · **[Quick Start](#quick-start-make-run)** · **[Architecture](#architecture)**
+
+</div>
+
+---
+
+## Overview
+
+Built with **Python 3.12**, **NumPy**, **Pydantic v2**, **FastAPI**, and **React 18**, the engine provides dual-path valuation across 6 instrument types (`fixed`, `zero`, `callable`, `step_up`, `amortizing`, `floating`) and 6 institutional day-count conventions (`30/360 US`, `30E/360`, `ACT/360`, `ACT/365`, `ACT/ACT ISDA`, `ACT/ACT ICMA`):
+
+- **34-Digit `Decimal` Reference Engine:** Exact scalar pricing, safeguarded Newton-Raphson + bisection YTM solver (`tol = 1e-12`), accrued interest, workout-to-worst callable handling, and `dirty = clean + accrued` invariants.
+- **100k-Bond Vectorized Batch Engine:** Shape-bucketed, chunked `float64` NumPy matrix engine achieving **11,352 bonds/s pricing** and **11,625 bonds/s yield solving** — matching scalar `Decimal` within `3e-12` across 10,000 random bonds.
+- **Risk & Key-Rate Analytics:** Effective duration/convexity under parallel shifts, 9-tenor Key-Rate Durations (`0.5y`–`30y`) via tent bumps, Z-spread solving, and live `-300..+300 bps` curve visualization.
+- **Demand Elasticity & Proceeds Trade-Off:** Constant-elasticity (log-log) and linear OLS fits with exact pure-Python Student-$t$ 95% confidence bands, revenue-maximizing price bounds, and issuer raise-vs-yield feasibility curves.
+
+---
+
+## UI Preview
+
+Designed in a quiet **"Ledger Paper"** fixed-income desk theme (`IBM Plex Sans` + tabular `IBM Plex Mono`) with opt-in dark mode.
+
+### Pricer (Light & Dark Themes)
+
+| Light Theme (`#/pricer`) | Dark Theme (`#/pricer`) |
+| :---: | :---: |
+| ![Pricer Light Theme](docs/screenshots/01-pricer-light.png) | ![Pricer Dark Theme](docs/screenshots/02-pricer-dark.png) |
+
+### Cash Flows & Risk Sensitivities
+
+| Cash-Flow Schedule (`#/cashflows`) | Risk, Price-Yield Curve & KRDs (`#/risk`) |
+| :---: | :---: |
+| ![Cash Flows](docs/screenshots/03-cashflows.png) | ![Risk and KRDs](docs/screenshots/04-risk.png) |
+
+### Batch Valuation & Benchmarks
+
+| Vectorized Batch Runner (`#/batch`) | Benchmarks & Invariant Suite (`#/benchmarks`) |
+| :---: | :---: |
+| ![Batch Valuation](docs/screenshots/05-batch.png) | ![Benchmarks and Invariants](docs/screenshots/07-benchmarks.png) |
+
+<details>
+<summary><strong>Price Elasticity &amp; Issuer Trade-Off Workbench (<code>#/elasticity</code>)</strong> — click to expand</summary>
+<br />
+
+![Price Elasticity and Trade-Off](docs/screenshots/06-elasticity.png)
+
+</details>
+
+---
+
+## Measured Benchmarks
+
+All metrics recorded in [`benchmarks/results.json`](benchmarks/results.json) (`seed=42`, `valuation_date=2026-12-05`, Python `3.12.14`, NumPy `2.5.5`, 12-CPU Windows 11):
+
+| Workload | Metric | Result |
+| :--- | :--- | ---: |
+| **Scalar `Decimal` Price** (`500` bonds) | Median / p95 / p99 latency | `1.82 ms` / `6.65 ms` / `9.62 ms` |
+| **Scalar `Decimal` YTM** (`500` bonds) | Median / p95 / p99 latency | `10.97 ms` / `42.04 ms` / `59.51 ms` |
+| **1,000-Bond Batch** | Price / Yield throughput | `16,586` / `9,273 bonds/s` |
+| **10,000-Bond Batch** | Price / Yield throughput | `11,752` / `12,125 bonds/s` |
+| **100,000-Bond Batch** | Total time (Price / Yield) | `8.81 s` (`11,352/s`) / `8.60 s` (`11,625/s`) |
+| **Vectorized Speedup** (`500` bonds) | Price / Yield vs scalar | **`33.98x`** / **`170.42x`** |
+| **100k Yield Solver Convergence** | Converged / Mean / Max iters | `100,000 / 100,000` (`3.728` mean, `6` max) |
+
+---
 
 ## Quick Start (`make run`)
 
@@ -26,7 +98,25 @@ In a second terminal for frontend hot-reload:
 cd frontend && npm ci && npm run dev
 ```
 
-## Project Layout
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["React UI (/frontend)"] -->|HTTP JSON| API["FastAPI (api.py)"]
+  CLI["CLI (__main__.py)"] --> Samples["samples.py / invariants.py"]
+  API --> Scalar["Decimal Scalar (pricing.py, risk.py)"]
+  API -->|"anyio.to_thread"| Batch["Vectorized NumPy (batch.py)"]
+  API --> Elast["Elasticity OLS (elasticity.py)"]
+  Scalar --> Sched["Schedule & DayCount (schedule.py, daycount.py, calendar.py)"]
+  Batch --> Sched
+  Samples --> Scalar
+  Samples --> Batch
+```
+
+<details>
+<summary><strong>Project Layout</strong> — click to expand directory tree</summary>
 
 ```text
 yubi-challenge-bond-pricing/
@@ -36,6 +126,8 @@ yubi-challenge-bond-pricing/
   Makefile
   requirements.txt            # Pinned runtime deps (==)
   requirements-dev.txt        # Pinned test/dev deps (pytest, hypothesis, QuantLib)
+  docs/
+    screenshots/              # Live UI screenshots embedded in README
   data/
     holidays/                 # US, UK, TARGET, IN, weekend_only JSON calendars
     samples/                  # 30 sample term sheets + market_inputs.json (no expected prices)
@@ -60,22 +152,14 @@ yubi-challenge-bond-pricing/
   frontend/                   # React 18 UI: Pricer, Cash Flows, Risk, Batch, Elasticity, Benchmarks (20 Vitest tests)
 ```
 
-## Architecture
+</details>
 
-```mermaid
-flowchart LR
-  UI["React UI (/frontend)"] -->|HTTP JSON| API["FastAPI (api.py)"]
-  CLI["CLI (__main__.py)"] --> Samples["samples.py / invariants.py"]
-  API --> Scalar["Decimal Scalar (pricing.py, risk.py)"]
-  API -->|"anyio.to_thread"| Batch["Vectorized NumPy (batch.py)"]
-  API --> Elast["Elasticity OLS (elasticity.py)"]
-  Scalar --> Sched["Schedule & DayCount (schedule.py, daycount.py, calendar.py)"]
-  Batch --> Sched
-  Samples --> Scalar
-  Samples --> Batch
-```
+---
 
 ## API Examples (`curl`)
+
+<details>
+<summary><strong>Sample requests for all endpoints</strong> (<code>/health</code>, <code>/samples</code>, <code>/price</code>, <code>/yield</code>, <code>/schedule</code>, <code>/risk</code>, <code>/price/batch</code>, <code>/elasticity/*</code>, <code>/benchmark</code>, <code>/invariants</code>)</summary>
 
 ```bash
 # 1. Health & Samples
@@ -140,6 +224,10 @@ curl -s http://localhost:8000/benchmark
 curl -s http://localhost:8000/invariants
 ```
 
+</details>
+
+---
+
 ## Tests & Benchmarks
 
 ```bash
@@ -148,9 +236,11 @@ make bench    # Benchmarks 1k/10k/100k bonds into benchmarks/results.json (<30s)
 make lint     # Python bytecode compile check + ESLint + TypeScript + Vite build
 ```
 
+---
+
 ## Key Design Decisions
 
-- **Dual-path precision**: Single-bond endpoints run in a 34-digit `Decimal` context (`ROUND_HALF_EVEN`, rounded to `1e-12` with `clean = dirty - accrued`); `/price/batch` runs in vectorized `float64` NumPy matching the `Decimal` path within `3e-12` across 10,000 random bonds.
-- **Unadjusted accrual vs adjusted payment**: Accrual periods remain unadjusted (preserving par at `yield == coupon_rate` on coupon dates), while payment dates adjust by `business_day_convention`.
-- **Street fractional-period discounting**: Uses remaining period fraction `w` and unit increments (`w + i`) rather than QuantLib's payment-date `yearFraction(settle, cf_date)` discounting.
-- **Pure-Python Student-t CIs**: Incomplete-beta bisection computes exact `t_{0.975, n-2}` quantiles without adding SciPy to the runtime image.
+- **Dual-path precision:** Single-bond endpoints run in a 34-digit `Decimal` context (`ROUND_HALF_EVEN`, rounded to `1e-12` with `clean = dirty - accrued`); `/price/batch` runs in vectorized `float64` NumPy matching the `Decimal` path within `3e-12` across 10,000 random bonds.
+- **Unadjusted accrual vs adjusted payment:** Accrual periods remain unadjusted (preserving par at `yield == coupon_rate` on coupon dates), while payment dates adjust by `business_day_convention`.
+- **Street fractional-period discounting:** Uses remaining period fraction `w` and unit increments (`w + i`) rather than QuantLib's payment-date `yearFraction(settle, cf_date)` discounting.
+- **Pure-Python Student-$t$ CIs:** Incomplete-beta bisection computes exact `t_{0.975, n-2}` quantiles without adding SciPy to the runtime image.

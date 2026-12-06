@@ -14,12 +14,13 @@ import { EmptyState } from "../../components/StatusViews";
 import type { ElasticityCurvePoint, TradeoffPointResponse } from "../../types/api";
 import { decimalToPercent, formatDecimal, formatPrice, formatYieldPercent } from "../../utils/format";
 
+const axisTick = { fontSize: 11, fill: "var(--muted)", fontFamily: "IBM Plex Mono, monospace" };
 const tooltipStyle = {
-  backgroundColor: "var(--panel)",
-  border: "1px solid var(--border)",
-  borderRadius: "4px",
+  backgroundColor: "var(--sheet)",
+  border: "1px solid var(--rule)",
+  borderRadius: "3px",
   fontSize: "12px",
-  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  fontFamily: "IBM Plex Mono, monospace",
 };
 
 interface FitChartProps {
@@ -50,36 +51,36 @@ export function DemandFitChart({ fittedCurve, observed }: FitChartProps) {
   data.sort((a, b) => a.price - b.price);
 
   return (
-    <div className="panel p-3">
-      <div className="text-[13px] font-semibold mb-2">Demand Fit &amp; 95% Confidence Band</div>
+    <div className="sheet-box p-3">
+      <div className="text-[13px] font-semibold mb-2">Demand fit &amp; 95% confidence band</div>
       <div className="w-full h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+          <ComposedChart data={data} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
             <XAxis
               dataKey="price"
               type="number"
               domain={["dataMin", "dataMax"]}
-              tick={{ fontSize: 11, fill: "var(--muted)" }}
-              stroke="var(--border)"
-              label={{ value: "Price (/100)", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }}
+              tick={axisTick}
+              stroke="var(--rule)"
+              label={{ value: "Price (/100)", position: "insideBottom", offset: -4, ...axisTick }}
             />
             <YAxis
-              tick={{ fontSize: 11, fill: "var(--muted)" }}
-              stroke="var(--border)"
+              tick={axisTick}
+              stroke="var(--rule)"
               width={58}
-              label={{ value: "Volume", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }}
+              label={{ value: "Volume", angle: -90, position: "insideLeft", ...axisTick }}
             />
             <Tooltip
               formatter={(val: number, name: string) => [formatDecimal(val, 2), name]}
               labelFormatter={(v) => `Price: ${formatPrice(Number(v))}`}
               contentStyle={tooltipStyle}
             />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Line dataKey="predicted" name="Fitted Volume" stroke="#1f5fbf" dot={false} strokeWidth={2} connectNulls isAnimationActive={false} />
-            <Line dataKey="ciUpper" name="95% CI Upper" stroke="#5f6b76" dot={false} strokeDasharray="4 2" connectNulls isAnimationActive={false} />
-            <Line dataKey="ciLower" name="95% CI Lower" stroke="#5f6b76" dot={false} strokeDasharray="4 2" connectNulls isAnimationActive={false} />
-            <Scatter dataKey="observed" name="Observed" fill="#b3261e" isAnimationActive={false} />
+            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "14px" }} />
+            <Line dataKey="predicted" name="Fitted Volume" stroke="var(--accent)" dot={false} strokeWidth={1.5} connectNulls isAnimationActive={false} />
+            <Line dataKey="ciUpper" name="95% CI Upper" stroke="var(--muted)" dot={false} strokeWidth={1.5} strokeDasharray="4 2" connectNulls isAnimationActive={false} />
+            <Line dataKey="ciLower" name="95% CI Lower" stroke="var(--muted)" dot={false} strokeWidth={1.5} strokeDasharray="4 2" connectNulls isAnimationActive={false} />
+            <Scatter dataKey="observed" name="Observed" fill="var(--negative)" isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -101,30 +102,30 @@ export function TradeoffChart({ points }: { points: TradeoffPointResponse[] }) {
   }
 
   return (
-    <div className="panel p-3">
-      <div className="text-[13px] font-semibold mb-2">Issuer Raise vs Yield Trade-Off</div>
+    <div className="sheet-box p-3">
+      <div className="text-[13px] font-semibold mb-2">Issuer raise vs yield trade-off</div>
       <div className="w-full h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={reachable} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+          <LineChart data={reachable} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
             <XAxis
               dataKey="targetRaise"
-              tick={{ fontSize: 11, fill: "var(--muted)" }}
-              stroke="var(--border)"
-              label={{ value: "Target Raise", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }}
+              tick={axisTick}
+              stroke="var(--rule)"
+              label={{ value: "Target Raise", position: "insideBottom", offset: -4, ...axisTick }}
             />
             <YAxis
-              tick={{ fontSize: 11, fill: "var(--muted)" }}
-              stroke="var(--border)"
+              tick={axisTick}
+              stroke="var(--rule)"
               width={58}
-              label={{ value: "YTM (%)", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }}
+              label={{ value: "YTM (%)", angle: -90, position: "insideLeft", ...axisTick }}
             />
             <Tooltip
               formatter={(val: number) => [formatYieldPercent(val / 100), "YTM"]}
               labelFormatter={(v) => `Target: ${formatDecimal(Number(v), 2)}`}
               contentStyle={tooltipStyle}
             />
-            <Line dataKey="ytmPct" name="YTM (%)" stroke="#1f5fbf" strokeWidth={2} isAnimationActive={false} />
+            <Line dataKey="ytmPct" name="YTM (%)" stroke="var(--accent)" strokeWidth={1.5} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>

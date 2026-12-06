@@ -112,20 +112,20 @@ export function CashFlowsScreen(props: CashFlowsScreenProps) {
         }
       >
         <form onSubmit={handleApplyYield} className="flex flex-wrap items-end gap-3 mb-4" noValidate>
-          <div className="w-40">
-            <label htmlFor="cf-yield" className="block text-[12px] font-medium mb-1">
+          <div className="w-36">
+            <label htmlFor="cf-yield" className="block text-[12px] mb-[3px]" style={{ color: "var(--muted)" }}>
               Discount Yield
             </label>
-            <div className="flex items-center gap-1.5">
+            <div className="relative">
               <input
                 id="cf-yield"
                 type="number"
                 step="0.001"
                 value={yieldPct}
                 onChange={(e) => setYieldPct(e.target.value)}
-                className="w-full px-2 py-1 text-[13px] mono"
+                className="w-full mono pr-6"
               />
-              <span className="text-[12px]" style={{ color: "var(--muted)" }}>%</span>
+              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[12px]" style={{ color: "var(--muted)" }}>%</span>
             </div>
           </div>
           <button type="submit" disabled={scheduleQuery.isFetching} className="btn-primary">

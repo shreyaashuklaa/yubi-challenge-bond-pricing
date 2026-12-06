@@ -21,12 +21,13 @@ interface RiskChartsProps {
   keyRateDurations: KeyRateDurationItem[];
 }
 
+const axisTick = { fontSize: 11, fill: "var(--muted)", fontFamily: "IBM Plex Mono, monospace" };
 const tooltipStyle = {
-  backgroundColor: "var(--panel)",
-  border: "1px solid var(--border)",
-  borderRadius: "4px",
+  backgroundColor: "var(--sheet)",
+  border: "1px solid var(--rule)",
+  borderRadius: "3px",
   fontSize: "12px",
-  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  fontFamily: "IBM Plex Mono, monospace",
 };
 
 export function RiskCharts({
@@ -47,64 +48,61 @@ export function RiskCharts({
   const currentX = decimalToPercent(effectiveYtm);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div className="panel p-3">
-        <div className="text-[13px] font-semibold mb-2">Price-Yield Curve</div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="sheet-box p-3">
+        <div className="text-[13px] font-semibold mb-2">Price-yield curve</div>
         <div className="w-full h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={curveData} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+            <LineChart data={curveData} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
               <XAxis
                 dataKey="ytmPct"
                 type="number"
                 domain={["dataMin", "dataMax"]}
-                tick={{ fontSize: 11, fill: "var(--muted)" }}
-                stroke="var(--border)"
-                label={{ value: "Yield (%)", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }}
+                tick={axisTick}
+                stroke="var(--rule)"
+                label={{ value: "Yield (%)", position: "insideBottom", offset: -4, ...axisTick }}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "var(--muted)" }}
-                stroke="var(--border)"
+                tick={axisTick}
+                stroke="var(--rule)"
                 width={58}
-                label={{ value: "Price (/100)", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }}
+                label={{ value: "Price (/100)", angle: -90, position: "insideLeft", ...axisTick }}
               />
               <Tooltip
                 labelFormatter={(v) => `YTM: ${Number(v).toFixed(4)}%`}
                 formatter={(val: number, name: string) => [formatPrice(val), name]}
                 contentStyle={tooltipStyle}
               />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-              <Line dataKey="clean" name="Clean Price" stroke="#1f5fbf" dot={false} strokeWidth={2} isAnimationActive={false} />
-              <Line dataKey="dirty" name="Dirty Price" stroke="#5f6b76" dot={false} strokeWidth={1.5} strokeDasharray="4 2" isAnimationActive={false} />
-              <ReferenceDot x={currentX} y={cleanPrice} r={4} fill="#b3261e" stroke="#ffffff" />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "14px" }} />
+              <Line dataKey="clean" name="Clean Price" stroke="var(--accent)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+              <Line dataKey="dirty" name="Dirty Price" stroke="var(--muted)" dot={false} strokeWidth={1.5} strokeDasharray="4 2" isAnimationActive={false} />
+              <ReferenceDot x={currentX} y={cleanPrice} r={4} fill="var(--negative)" stroke="var(--sheet)" />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="panel p-3">
-        <div className="text-[13px] font-semibold mb-2">Key-Rate Durations</div>
+      <div className="sheet-box p-3">
+        <div className="text-[13px] font-semibold mb-2">Key-rate durations</div>
         <div className="w-full h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={krdData} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+            <BarChart data={krdData} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" vertical={false} />
               <XAxis
                 dataKey="tenor"
-                tick={{ fontSize: 11, fill: "var(--muted)" }}
-                stroke="var(--border)"
-                label={{ value: "Tenor (yrs)", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }}
+                tick={axisTick}
+                stroke="var(--rule)"
+                label={{ value: "Tenor (yrs)", position: "insideBottom", offset: -4, ...axisTick }}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "var(--muted)" }}
-                stroke="var(--border)"
+                tick={axisTick}
+                stroke="var(--rule)"
                 width={58}
-                label={{ value: "KRD (yrs)", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }}
+                label={{ value: "KRD (yrs)", angle: -90, position: "insideLeft", ...axisTick }}
               />
-              <Tooltip
-                formatter={(val: number) => [formatDuration(val), "KRD (yrs)"]}
-                contentStyle={tooltipStyle}
-              />
-              <Bar dataKey="duration" name="KRD (yrs)" fill="#1f5fbf" isAnimationActive={false} />
+              <Tooltip formatter={(val: number) => [formatDuration(val), "KRD (yrs)"]} contentStyle={tooltipStyle} />
+              <Bar dataKey="duration" name="KRD (yrs)" fill="var(--accent)" isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         </div>

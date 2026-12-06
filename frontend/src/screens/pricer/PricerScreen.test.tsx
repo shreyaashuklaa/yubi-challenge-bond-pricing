@@ -63,7 +63,7 @@ describe("PricerScreen", () => {
       </QueryClientProvider>
     );
 
-    expect(screen.getByText(/Pick a sample or paste a term sheet/i)).toBeInTheDocument();
+    expect(screen.getByText("Pick a sample, then click Price bond.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Price bond" }));
 
     await waitFor(() => {
@@ -149,7 +149,7 @@ describe("PricerScreen", () => {
     expect(screen.getByLabelText("Clean price (per 100)")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Price from yield" }));
 
-    const ytmInputEl = screen.getByLabelText("Yield to Maturity") as HTMLInputElement;
+    const ytmInputEl = screen.getByLabelText(/Yield to maturity/i) as HTMLInputElement;
     expect(ytmInputEl.value).toBe("5.1");
     fireEvent.change(ytmInputEl, { target: { value: "5.1" } });
     fireEvent.click(screen.getByRole("button", { name: "Price bond" }));
@@ -174,5 +174,26 @@ describe("PricerScreen", () => {
     expect(secondBody.term_sheet.amortization_schedule).toBeNull();
 
     vi.unstubAllGlobals();
+  });
+
+  it("shows inline valuation_date error when valuationDate is after maturity_date", () => {
+    const qc = new QueryClient();
+    render(
+      <QueryClientProvider client={qc}>
+        <PricerScreen
+          termSheet={SAMPLE_BOND}
+          onChangeTermSheet={() => {}}
+          valuationDate="2040-01-01"
+          onChangeValuationDate={() => {}}
+          ytmInput={0.05}
+          onChangeYtmInput={() => {}}
+          rateCurve={null}
+          samplesLoading={false}
+        />
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Price bond" }));
+    expect(screen.getByText("Valuation date cannot be after maturity date")).toBeInTheDocument();
   });
 });

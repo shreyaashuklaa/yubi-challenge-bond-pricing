@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ApiError, fetchSamples } from "./api/client";
+import { ApiError, fetchHealth, fetchSamples } from "./api/client";
 import { Layout, NAV_ITEMS, type NavTab } from "./components/Layout";
 import { BatchScreen } from "./screens/batch/BatchScreen";
 import { BenchmarksScreen } from "./screens/benchmarks/BenchmarksScreen";
@@ -9,7 +9,7 @@ import { ElasticityScreen } from "./screens/elasticity/ElasticityScreen";
 import { PricerScreen } from "./screens/pricer/PricerScreen";
 import { RiskScreen } from "./screens/risk/RiskScreen";
 import type { BondTermSheet } from "./types/api";
-import { isValidIsoDate } from "./utils/validation";
+import { validateTermSheet } from "./utils/validation";
 
 const INITIAL_BOND: BondTermSheet = {
   id: "IN-GSEC-2034",
@@ -35,16 +35,9 @@ function parseHashTab(): NavTab {
   return match ? match.id : "pricer";
 }
 
-function initialDarkMode(): boolean {
-  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-  return false;
-}
-
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(() => parseHashTab());
-  const [darkMode, setDarkMode] = useState<boolean>(() => initialDarkMode());
+  const [darkMode, setDarkMode] = useState<boolean>(false);
   const [termSheet, setTermSheet] = useState<BondTermSheet>(INITIAL_BOND);
   const [valuationDate, setValuationDate] = useState("2026-12-05");
   const [valDateTouched, setValDateTouched] = useState(false);
@@ -58,6 +51,12 @@ export function App() {
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  const healthQuery = useQuery({
+    queryKey: ["health"],
+    queryFn: fetchHealth,
+    retry: false,
+  });
 
   const samplesQuery = useQuery({
     queryKey: ["samples"],
@@ -77,16 +76,22 @@ export function App() {
     }
   }, [samplesQuery.data]);
 
-  const valDateError =
-    valDateTouched && !isValidIsoDate(valuationDate)
-      ? "Valuation date must be YYYY-MM-DD"
-      : undefined;
+  const valDateError = valDateTouched
+    ? validateTermSheet(termSheet, valuationDate).valuation_date
+    : undefined;
 
   const currentNav = NAV_ITEMS.find((n) => n.id === activeTab) ?? NAV_ITEMS[0];
+  useEffect(() => {
+    document.title = `Bond pricer - ${currentNav.label}`;
+  }, [currentNav.label]);
+
   const samplesError =
     samplesQuery.isError && samplesQuery.error instanceof ApiError
       ? samplesQuery.error
       : null;
+
+  const apiOk = !healthQuery.isError && healthQuery.data?.status === "ok";
+  const engineVersion = healthQuery.data?.version ?? null;
 
   return (
     <Layout
@@ -98,6 +103,8 @@ export function App() {
       onBlurValuationDate={() => setValDateTouched(true)}
       darkMode={darkMode}
       onToggleDarkMode={() => setDarkMode((p) => !p)}
+      engineVersion={engineVersion}
+      apiOk={apiOk}
     >
       {activeTab === "pricer" ? (
         <PricerScreen

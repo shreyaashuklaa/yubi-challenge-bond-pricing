@@ -75,7 +75,7 @@ describe("RiskScreen", () => {
       </QueryClientProvider>
     );
 
-    await waitFor(() => expect(screen.getByText("Price-Yield Curve")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Price-yield curve/i)).toBeInTheDocument());
     expect(screen.getByText("2.700")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Parallel Yield Shift"), { target: { value: "50" } });

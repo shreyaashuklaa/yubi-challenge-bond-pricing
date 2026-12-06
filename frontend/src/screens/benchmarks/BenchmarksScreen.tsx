@@ -13,12 +13,13 @@ import { ApiError, fetchBenchmark, fetchInvariants } from "../../api/client";
 import { EmptyState, ErrorBanner, InlineSpinner, SectionBox } from "../../components/StatusViews";
 import { formatCount, formatDecimal } from "../../utils/format";
 
+const axisTick = { fontSize: 11, fill: "var(--muted)", fontFamily: "IBM Plex Mono, monospace" };
 const tooltipStyle = {
-  backgroundColor: "var(--panel)",
-  border: "1px solid var(--border)",
-  borderRadius: "4px",
+  backgroundColor: "var(--sheet)",
+  border: "1px solid var(--rule)",
+  borderRadius: "3px",
   fontSize: "12px",
-  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  fontFamily: "IBM Plex Mono, monospace",
 };
 
 interface BenchmarksScreenProps {
@@ -109,36 +110,36 @@ export function BenchmarksScreen({ valuationDate }: BenchmarksScreenProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="panel p-3">
-                <div className="text-[13px] font-semibold mb-2">Vectorized Throughput (bonds/s)</div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="sheet-box p-3">
+                <div className="text-[13px] font-semibold mb-2">Vectorized throughput (bonds/s)</div>
                 <div className="w-full h-[220px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={throughputData} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                      <XAxis dataKey="size" tick={{ fontSize: 11, fill: "var(--muted)" }} stroke="var(--border)" label={{ value: "Batch Size", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }} />
-                      <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} stroke="var(--border)" width={64} label={{ value: "Bonds/sec", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }} />
+                    <BarChart data={throughputData} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" vertical={false} />
+                      <XAxis dataKey="size" tick={axisTick} stroke="var(--rule)" label={{ value: "Batch Size", position: "insideBottom", offset: -4, ...axisTick }} />
+                      <YAxis tick={axisTick} stroke="var(--rule)" width={64} label={{ value: "Bonds/sec", angle: -90, position: "insideLeft", ...axisTick }} />
                       <Tooltip formatter={(v: number, n: string) => [formatCount(v), n]} contentStyle={tooltipStyle} />
-                      <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-                      <Bar dataKey="priceBps" name="Price (bonds/s)" fill="#1f5fbf" isAnimationActive={false} />
-                      <Bar dataKey="yieldBps" name="Yield (bonds/s)" fill="#4e79a7" isAnimationActive={false} />
+                      <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "14px" }} />
+                      <Bar dataKey="priceBps" name="Price (bonds/s)" fill="var(--accent)" isAnimationActive={false} />
+                      <Bar dataKey="yieldBps" name="Yield (bonds/s)" fill="var(--muted)" isAnimationActive={false} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
-              <div className="panel p-3">
-                <div className="text-[13px] font-semibold mb-2">Scalar Decimal Latency (ms)</div>
+              <div className="sheet-box p-3">
+                <div className="text-[13px] font-semibold mb-2">Scalar decimal latency (ms)</div>
                 <div className="w-full h-[220px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={latencyData} margin={{ top: 8, right: 12, left: 10, bottom: 16 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                      <XAxis dataKey="pct" tick={{ fontSize: 11, fill: "var(--muted)" }} stroke="var(--border)" label={{ value: "Percentile", position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }} />
-                      <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} stroke="var(--border)" width={58} label={{ value: "ms", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)" }} />
+                    <BarChart data={latencyData} margin={{ top: 8, right: 12, left: 10, bottom: 24 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" vertical={false} />
+                      <XAxis dataKey="pct" tick={axisTick} stroke="var(--rule)" label={{ value: "Percentile", position: "insideBottom", offset: -4, ...axisTick }} />
+                      <YAxis tick={axisTick} stroke="var(--rule)" width={58} label={{ value: "ms", angle: -90, position: "insideLeft", ...axisTick }} />
                       <Tooltip formatter={(v: number, n: string) => [formatDecimal(v, 3), n]} contentStyle={tooltipStyle} />
-                      <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-                      <Bar dataKey="priceMs" name="Price (ms)" fill="#1f5fbf" isAnimationActive={false} />
-                      <Bar dataKey="yieldMs" name="Yield (ms)" fill="#4e79a7" isAnimationActive={false} />
+                      <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "14px" }} />
+                      <Bar dataKey="priceMs" name="Price (ms)" fill="var(--accent)" isAnimationActive={false} />
+                      <Bar dataKey="yieldMs" name="Yield (ms)" fill="var(--muted)" isAnimationActive={false} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

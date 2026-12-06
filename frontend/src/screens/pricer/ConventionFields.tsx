@@ -1,4 +1,3 @@
-import { decimalToPercent, percentToDecimal } from "../../utils/format";
 import type {
   BondTermSheet,
   BusinessDayConvention,
@@ -6,6 +5,7 @@ import type {
   DayCountConvention,
   StubConvention,
 } from "../../types/api";
+import { decimalToPercent, percentToDecimal } from "../../utils/format";
 
 interface ConventionFieldsProps {
   termSheet: BondTermSheet;
@@ -62,20 +62,16 @@ export function ConventionFields({
     }
   }
 
-  const labelCls = "block text-[12px] font-medium mb-1";
-  const inputCls = "w-full px-2 py-1 text-[13px]";
+  const labelCls = "block text-[12px] font-normal mb-[3px]";
 
   return (
-    <div>
-      <div
-        className="text-[12px] font-semibold uppercase tracking-wide mb-2"
-        style={{ color: "var(--muted)" }}
-      >
-        Schedule &amp; Conventions
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="ts-type" className={labelCls}>Coupon Type</label>
+    <div className="mt-5">
+      <h2 className="text-[13px] font-semibold m-0 pb-1 mb-3" style={{ borderBottom: "1px solid var(--rule)" }}>
+        Schedule
+      </h2>
+      <div className="grid grid-cols-12 gap-x-3 gap-y-3 items-start">
+        <div className="col-span-4">
+          <label htmlFor="ts-type" className={labelCls} style={{ color: "var(--muted)" }}>Coupon type</label>
           <select
             id="ts-type"
             value={termSheet.coupon_type}
@@ -88,7 +84,7 @@ export function ConventionFields({
                 coupon_rate: next === "zero" ? 0 : termSheet.coupon_rate,
               });
             }}
-            className={inputCls}
+            className="w-full"
           >
             {COUPON_TYPES.map((ct) => (
               <option key={ct} value={ct}>{ct}</option>
@@ -96,9 +92,9 @@ export function ConventionFields({
           </select>
         </div>
 
-        <div>
-          <label htmlFor="ts-cpn" className={labelCls}>Coupon Rate</label>
-          <div className="flex items-center gap-1.5">
+        <div className="col-span-4">
+          <label htmlFor="ts-cpn" className={labelCls} style={{ color: "var(--muted)" }}>Coupon rate</label>
+          <div className="relative">
             <input
               id="ts-cpn"
               type="number"
@@ -106,26 +102,26 @@ export function ConventionFields({
               value={decimalToPercent(termSheet.coupon_rate)}
               onChange={(e) => setField("coupon_rate", percentToDecimal(Number(e.target.value)))}
               onBlur={() => onBlurField("coupon_rate")}
-              className={`${inputCls} mono`}
+              className="w-full mono pr-6"
             />
-            <span className="text-[12px]" style={{ color: "var(--muted)" }}>%</span>
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[12px]" style={{ color: "var(--muted)" }}>
+              %
+            </span>
           </div>
           {errors.coupon_rate ? (
-            <div className="text-[11px] mt-0.5" style={{ color: "var(--danger)" }}>
-              {errors.coupon_rate}
-            </div>
+            <div className="text-[11px] mt-0.5" style={{ color: "var(--negative)" }}>{errors.coupon_rate}</div>
           ) : null}
         </div>
 
-        <div>
-          <label htmlFor="ts-freq" className={labelCls}>Frequency</label>
+        <div className="col-span-4">
+          <label htmlFor="ts-freq" className={labelCls} style={{ color: "var(--muted)" }}>Frequency</label>
           <select
             id="ts-freq"
             value={termSheet.frequency}
             onKeyDown={handleSelectEscape}
             onChange={(e) => setField("frequency", Number(e.target.value))}
             onBlur={() => onBlurField("frequency")}
-            className={inputCls}
+            className="w-full"
           >
             <option value={0}>0 (Zero)</option>
             <option value={1}>1 (Annual)</option>
@@ -134,20 +130,18 @@ export function ConventionFields({
             <option value={12}>12 (Monthly)</option>
           </select>
           {errors.frequency ? (
-            <div className="text-[11px] mt-0.5" style={{ color: "var(--danger)" }}>
-              {errors.frequency}
-            </div>
+            <div className="text-[11px] mt-0.5" style={{ color: "var(--negative)" }}>{errors.frequency}</div>
           ) : null}
         </div>
 
-        <div>
-          <label htmlFor="ts-dc" className={labelCls}>Day Count</label>
+        <div className="col-span-4">
+          <label htmlFor="ts-dc" className={labelCls} style={{ color: "var(--muted)" }}>Day count</label>
           <select
             id="ts-dc"
             value={termSheet.day_count}
             onKeyDown={handleSelectEscape}
             onChange={(e) => setField("day_count", e.target.value as DayCountConvention)}
-            className={inputCls}
+            className="w-full"
           >
             {DAY_COUNTS.map((dc) => (
               <option key={dc} value={dc}>{dc}</option>
@@ -155,14 +149,14 @@ export function ConventionFields({
           </select>
         </div>
 
-        <div>
-          <label htmlFor="ts-bdc" className={labelCls}>Business Day Convention</label>
+        <div className="col-span-5">
+          <label htmlFor="ts-bdc" className={labelCls} style={{ color: "var(--muted)" }}>Business day</label>
           <select
             id="ts-bdc"
             value={termSheet.business_day_convention}
             onKeyDown={handleSelectEscape}
             onChange={(e) => setField("business_day_convention", e.target.value as BusinessDayConvention)}
-            className={inputCls}
+            className="w-full"
           >
             {BDCS.map((b) => (
               <option key={b} value={b}>{b}</option>
@@ -170,14 +164,14 @@ export function ConventionFields({
           </select>
         </div>
 
-        <div>
-          <label htmlFor="ts-cal" className={labelCls}>Calendar</label>
+        <div className="col-span-3">
+          <label htmlFor="ts-cal" className={labelCls} style={{ color: "var(--muted)" }}>Calendar</label>
           <select
             id="ts-cal"
             value={termSheet.calendar}
             onKeyDown={handleSelectEscape}
             onChange={(e) => setField("calendar", e.target.value)}
-            className={inputCls}
+            className="w-full"
           >
             <option value="US">US</option>
             <option value="UK">UK</option>
@@ -187,9 +181,9 @@ export function ConventionFields({
           </select>
         </div>
 
-        <div>
-          <label htmlFor="ts-settle" className={labelCls}>Settlement Lag</label>
-          <div className="flex items-center gap-1.5">
+        <div className="col-span-4">
+          <label htmlFor="ts-settle" className={labelCls} style={{ color: "var(--muted)" }}>Settlement lag</label>
+          <div className="relative">
             <input
               id="ts-settle"
               type="number"
@@ -198,43 +192,43 @@ export function ConventionFields({
               value={termSheet.settlement_days}
               onChange={(e) => setField("settlement_days", Number(e.target.value))}
               onBlur={() => onBlurField("settlement_days")}
-              className={`${inputCls} mono`}
+              className="w-full mono pr-10"
             />
-            <span className="text-[12px]" style={{ color: "var(--muted)" }}>days</span>
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[12px]" style={{ color: "var(--muted)" }}>
+              days
+            </span>
           </div>
           {errors.settlement_days ? (
-            <div className="text-[11px] mt-0.5" style={{ color: "var(--danger)" }}>
-              {errors.settlement_days}
-            </div>
+            <div className="text-[11px] mt-0.5" style={{ color: "var(--negative)" }}>{errors.settlement_days}</div>
           ) : null}
         </div>
 
-        <div>
-          <label htmlFor="ts-stub" className={labelCls}>Stub Convention</label>
+        <div className="col-span-4">
+          <label htmlFor="ts-stub" className={labelCls} style={{ color: "var(--muted)" }}>Stub convention</label>
           <select
             id="ts-stub"
             value={termSheet.stub_convention ?? "short_front"}
             onKeyDown={handleSelectEscape}
             onChange={(e) => setField("stub_convention", e.target.value as StubConvention)}
-            className={inputCls}
+            className="w-full"
           >
             {STUBS.map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
         </div>
-      </div>
 
-      <div className="mt-2.5">
-        <label htmlFor="ts-eom" className="inline-flex items-center gap-2 text-[12.5px]">
-          <input
-            id="ts-eom"
-            type="checkbox"
-            checked={termSheet.end_of_month ?? true}
-            onChange={(e) => setField("end_of_month", e.target.checked)}
-          />
-          <span>End-of-month rule</span>
-        </label>
+        <div className="col-span-4 pt-[19px]">
+          <label htmlFor="ts-eom" className="h-[30px] inline-flex items-center gap-2 text-[12.5px]">
+            <input
+              id="ts-eom"
+              type="checkbox"
+              checked={termSheet.end_of_month ?? true}
+              onChange={(e) => setField("end_of_month", e.target.checked)}
+            />
+            <span>End-of-month rule</span>
+          </label>
+        </div>
       </div>
     </div>
   );

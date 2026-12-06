@@ -9,12 +9,12 @@ export type NavTab =
   | "benchmarks";
 
 export const NAV_ITEMS: Array<{ id: NavTab; label: string; title: string }> = [
-  { id: "pricer", label: "Pricer", title: "Bond Pricer" },
-  { id: "cashflows", label: "Cash Flows", title: "Cash-Flow Schedule" },
-  { id: "risk", label: "Risk", title: "Risk & Sensitivities" },
-  { id: "batch", label: "Batch", title: "Batch Valuation" },
-  { id: "elasticity", label: "Elasticity", title: "Price Elasticity & Trade-Off" },
-  { id: "benchmarks", label: "Benchmarks", title: "Benchmarks & Invariants" },
+  { id: "pricer", label: "Pricer", title: "Bond pricer" },
+  { id: "cashflows", label: "Cash Flows", title: "Cash-flow schedule" },
+  { id: "risk", label: "Risk", title: "Risk & sensitivities" },
+  { id: "batch", label: "Batch", title: "Batch valuation" },
+  { id: "elasticity", label: "Elasticity", title: "Price elasticity & trade-off" },
+  { id: "benchmarks", label: "Benchmarks", title: "Benchmarks & invariants" },
 ];
 
 interface LayoutProps {
@@ -26,6 +26,8 @@ interface LayoutProps {
   onBlurValuationDate?: () => void;
   darkMode: boolean;
   onToggleDarkMode: () => void;
+  engineVersion?: string | null;
+  apiOk: boolean;
   children: React.ReactNode;
 }
 
@@ -38,39 +40,35 @@ export function Layout({
   onBlurValuationDate,
   darkMode,
   onToggleDarkMode,
+  engineVersion,
+  apiOk,
   children,
 }: LayoutProps) {
   return (
     <div className={darkMode ? "dark" : ""}>
       <div
         className="min-h-screen flex flex-col md:flex-row"
-        style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}
+        style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
       >
         <aside
-          className="w-full md:w-[180px] shrink-0 flex flex-row md:flex-col justify-between px-3 py-2 md:py-4 md:px-3"
+          className="w-full md:w-[168px] shrink-0 flex flex-row md:flex-col justify-between px-3 py-2 md:py-5 md:px-3"
           style={{
-            backgroundColor: "var(--panel)",
-            borderBottom: "1px solid var(--border)",
-            borderRight: "1px solid var(--border)",
+            backgroundColor: "var(--sidebar-bg)",
+            color: "var(--sidebar-text)",
+            borderRight: "1px solid var(--sidebar-rule)",
           }}
         >
           <div className="flex flex-row md:flex-col items-center md:items-stretch gap-3 md:gap-0 w-full">
             <div
-              className="md:pb-3 md:mb-3 pr-3 md:pr-0 shrink-0"
-              style={{ borderBottom: "1px solid var(--border)" }}
+              className="md:pb-3 md:mb-2 pr-3 md:pr-0 shrink-0"
+              style={{ borderBottom: "1px solid var(--sidebar-rule)" }}
             >
-              <div className="text-[14px] font-semibold leading-tight">
-                Bond Engine
-              </div>
-              <div className="text-[11px] hidden md:block" style={{ color: "var(--muted)" }}>
-                Fixed Income Desk
+              <div className="text-[14px] font-semibold leading-tight text-[#ffffff]">
+                Bond pricer
               </div>
             </div>
 
-            <nav
-              aria-label="Primary navigation"
-              className="flex flex-row md:flex-col gap-1 overflow-x-auto"
-            >
+            <nav aria-label="Primary navigation" className="flex flex-row md:flex-col gap-0.5 overflow-x-auto">
               {NAV_ITEMS.map((item) => {
                 const active = item.id === activeTab;
                 return (
@@ -78,11 +76,11 @@ export function Layout({
                     key={item.id}
                     href={`#/${item.id}`}
                     aria-current={active ? "page" : undefined}
-                    className="px-2.5 py-1.5 text-[13px] whitespace-nowrap block"
+                    className="px-2.5 py-[8px] text-[13px] whitespace-nowrap block"
                     style={{
-                      borderLeft: active ? "2px solid var(--accent)" : "2px solid transparent",
+                      borderLeft: active ? "2px solid var(--accent-light)" : "2px solid transparent",
                       fontWeight: active ? 600 : 400,
-                      color: active ? "var(--text)" : "var(--muted)",
+                      color: active ? "var(--sidebar-active)" : "var(--sidebar-text)",
                     }}
                   >
                     {item.label}
@@ -92,47 +90,49 @@ export function Layout({
             </nav>
           </div>
 
-          <div
-            className="hidden md:block pt-3 mt-4"
-            style={{ borderTop: "1px solid var(--border)" }}
-          >
+          <div className="hidden md:flex flex-col gap-1 pt-3 mt-4" style={{ borderTop: "1px solid var(--sidebar-rule)" }}>
             <button
               type="button"
               onClick={onToggleDarkMode}
-              className="btn-secondary w-full text-left text-[12px]"
+              className="bg-transparent border-0 p-0 text-left text-[12px] underline cursor-pointer"
+              style={{ color: "var(--sidebar-text)" }}
             >
-              Theme: {darkMode ? "Dark" : "Light"}
+              {darkMode ? "Light" : "Dark"}
             </button>
+            <div className="text-[11px] mono" style={{ color: "var(--muted)" }}>
+              {engineVersion ? `v${engineVersion}` : "v—"}
+            </div>
           </div>
         </aside>
 
-        <div className="flex-1 min-w-0 p-4 md:p-6">
-          <div className="max-w-[1100px]">
+        <div className="flex-1 min-w-0 flex flex-col justify-between p-6 pb-3">
+          <div className="max-w-[1040px] w-full">
             <header
-              className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4"
-              style={{ borderBottom: "1px solid var(--border)" }}
+              className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-5"
+              style={{ borderBottom: "1px solid var(--rule)" }}
             >
-              <h1 className="text-[18px] font-semibold m-0">{pageTitle}</h1>
+              <h1 className="text-[17px] font-semibold m-0">{pageTitle}</h1>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <label
                   htmlFor="global-valuation-date"
-                  className="text-[12px] font-medium"
+                  className="text-[12px] pt-[6px]"
                   style={{ color: "var(--muted)" }}
                 >
-                  Valuation Date
+                  Valuation date
                 </label>
                 <div>
                   <input
                     id="global-valuation-date"
-                    type="date"
+                    type="text"
+                    placeholder="YYYY-MM-DD"
                     value={valuationDate}
                     onChange={(e) => onChangeValuationDate(e.target.value)}
                     onBlur={onBlurValuationDate}
-                    className="mono px-2 py-1 text-[12.5px]"
+                    className="mono w-[130px]"
                   />
                   {valuationDateError ? (
-                    <div className="text-[11px] mt-0.5" style={{ color: "var(--danger)" }}>
+                    <div className="text-[11px] mt-0.5" style={{ color: "var(--negative)" }}>
                       {valuationDateError}
                     </div>
                   ) : null}
@@ -142,6 +142,18 @@ export function Layout({
 
             <main>{children}</main>
           </div>
+
+          <footer
+            className="max-w-[1040px] w-full h-[24px] mt-6 pt-1 flex items-center text-[11px] mono"
+            style={{
+              borderTop: "1px solid var(--rule)",
+              color: apiOk ? "var(--muted)" : "var(--negative)",
+            }}
+          >
+            {apiOk
+              ? `Valuation ${valuationDate || "—"} | API ok | engine v${engineVersion ?? "—"}`
+              : `Valuation ${valuationDate || "—"} | API unreachable`}
+          </footer>
         </div>
       </div>
     </div>

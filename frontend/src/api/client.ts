@@ -169,6 +169,10 @@ export function fetchBenchmark(): Promise<BenchmarkPayload> {
   return requestJson<BenchmarkPayload>("/benchmark");
 }
 
+export function fetchHealth(): Promise<{ status: string; version: string }> {
+  return requestJson<{ status: string; version: string }>("/health");
+}
+
 export function fetchInvariants(valuationDate?: string): Promise<InvariantsPayload> {
   const query = valuationDate ? `?valuation_date=${encodeURIComponent(valuationDate)}` : "";
   return requestJson<InvariantsPayload>(`/invariants${query}`);

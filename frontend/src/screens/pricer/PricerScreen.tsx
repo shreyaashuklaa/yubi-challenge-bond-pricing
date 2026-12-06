@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ApiError, postPrice } from "../../api/client";
-import { ErrorBanner, InlineSpinner, SectionBox } from "../../components/StatusViews";
+import { ErrorBanner } from "../../components/StatusViews";
 import type { BondTermSheet, PriceResponse, RateCurve, SamplesPayload } from "../../types/api";
 import { decimalToPercent, percentToDecimal } from "../../utils/format";
 import { mapApiFieldErrors, validateTermSheet } from "../../utils/validation";
@@ -59,7 +59,7 @@ export function PricerScreen(props: PricerScreenProps) {
       }
       const pVal = Number(cleanPrice);
       if (!Number.isFinite(pVal) || pVal <= 0) {
-        throw new Error("Clean price (/100) must be a positive number");
+        throw new Error("Clean price (per 100) must be a positive number");
       }
       const res = await postPrice({
         term_sheet: termSheet,
@@ -132,115 +132,135 @@ export function PricerScreen(props: PricerScreenProps) {
         />
       ) : null}
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-4 items-start">
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <SectionBox
-            title="Term Sheet"
-            actions={
-              <div className="flex flex-wrap items-center gap-2">
-                <label htmlFor="sample-select" className="text-[12px]" style={{ color: "var(--muted)" }}>
-                  Sample
-                </label>
-                <select
-                  id="sample-select"
-                  value={samplesData?.samples.some((s) => s.id === termSheet.id) ? termSheet.id : ""}
-                  disabled={samplesLoading}
-                  onKeyDown={(e) => { if (e.key === "Escape") e.currentTarget.blur(); }}
-                  onChange={(e) => handleSelectSample(e.target.value)}
-                  className="px-2 py-1 text-[12px]"
-                >
-                  <option value="">Custom term sheet</option>
-                  {samplesData?.samples.map((s) => (
-                    <option key={s.id} value={s.id}>{s.id} ({s.currency} {s.coupon_type})</option>
-                  ))}
-                </select>
-                <button type="button" onClick={() => setPasteMode((p) => !p)} className="btn-secondary text-[12px]">
-                  {pasteMode ? "Form view" : "Paste JSON"}
-                </button>
-              </div>
-            }
-          >
-            {pasteMode ? (
-              <JsonTermSheetEditor value={jsonText} error={jsonErr} onChange={handleJsonChange} />
-            ) : (
-              <TermSheetForm
-                termSheet={termSheet}
-                errors={visibleErrors}
-                onChange={onChangeTermSheet}
-                onBlurField={(f) => setTouched((prev) => ({ ...prev, [f]: true }))}
-              />
-            )}
+      <div className="grid grid-cols-1 lg:grid-cols-[58fr_42fr] gap-8 items-start">
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <label htmlFor="sample-select" className="text-[12px]" style={{ color: "var(--muted)" }}>
+              Sample
+            </label>
+            <select
+              id="sample-select"
+              value={samplesData?.samples.some((s) => s.id === termSheet.id) ? termSheet.id : ""}
+              disabled={samplesLoading}
+              onKeyDown={(e) => { if (e.key === "Escape") e.currentTarget.blur(); }}
+              onChange={(e) => handleSelectSample(e.target.value)}
+              className="w-[240px]"
+            >
+              <option value="">Custom term sheet</option>
+              {samplesData?.samples.map((s) => (
+                <option key={s.id} value={s.id}>{s.id} ({s.currency} {s.coupon_type})</option>
+              ))}
+            </select>
+            <button type="button" onClick={() => setPasteMode((p) => !p)} className="btn-secondary">
+              {pasteMode ? "Form view" : "Paste JSON"}
+            </button>
+          </div>
 
-            <div className="mt-4 pt-3 flex flex-wrap items-end gap-3" style={{ borderTop: "1px solid var(--border)" }}>
-              <div>
-                <span className="block text-[12px] font-medium mb-1">Pricing Mode</span>
-                <div className="inline-flex">
-                  <button
-                    type="button"
-                    onClick={() => setMode("yield")}
-                    className={mode === "yield" ? "btn-primary rounded-r-none" : "btn-secondary rounded-r-none"}
-                  >
-                    Price from yield
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode("price")}
-                    className={mode === "price" ? "btn-primary rounded-l-none" : "btn-secondary rounded-l-none"}
-                  >
-                    Yield from price
-                  </button>
-                </div>
-              </div>
+          {pasteMode ? (
+            <JsonTermSheetEditor value={jsonText} error={jsonErr} onChange={handleJsonChange} />
+          ) : (
+            <TermSheetForm
+              termSheet={termSheet}
+              errors={visibleErrors}
+              onChange={onChangeTermSheet}
+              onBlurField={(f) => setTouched((prev) => ({ ...prev, [f]: true }))}
+            />
+          )}
 
-              {mode === "yield" ? (
-                <div className="w-40">
-                  <label htmlFor="input-yield" className="block text-[12px] font-medium mb-1">Yield to Maturity</label>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      id="input-yield"
-                      type="number"
-                      step="0.001"
-                      value={yieldPct}
-                      onChange={(e) => setYieldPct(e.target.value)}
-                      className="w-full px-2 py-1 text-[13px] mono"
-                    />
-                    <span className="text-[12px]" style={{ color: "var(--muted)" }}>%</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="w-44">
-                  <label htmlFor="input-clean-price" className="block text-[12px] font-medium mb-1">Clean price (per 100)</label>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      id="input-clean-price"
-                      type="number"
-                      step="0.0001"
-                      value={cleanPrice}
-                      onChange={(e) => setCleanPrice(e.target.value)}
-                      className="w-full px-2 py-1 text-[13px] mono"
-                    />
-                    <span className="text-[12px]" style={{ color: "var(--muted)" }}>/100</span>
-                  </div>
-                </div>
-              )}
+          <div className="mt-5">
+            <h2 className="text-[13px] font-semibold m-0 pb-1 mb-3" style={{ borderBottom: "1px solid var(--rule)" }}>
+              Pricing
+            </h2>
 
-              <button type="submit" disabled={mutation.isPending} className="btn-primary">
-                Price bond
+            <div className="inline-flex mb-3 rounded-[3px] overflow-hidden" style={{ border: "1px solid var(--rule)" }}>
+              <button
+                type="button"
+                onClick={() => setMode("yield")}
+                className="h-[30px] px-3 text-[13px] border-0 cursor-pointer"
+                style={{
+                  backgroundColor: mode === "yield" ? "var(--ink)" : "var(--sheet)",
+                  color: mode === "yield" ? "var(--paper)" : "var(--ink)",
+                  fontWeight: mode === "yield" ? 600 : 400,
+                }}
+              >
+                Price from yield
               </button>
-              <div className="min-w-[90px]">{mutation.isPending ? <InlineSpinner label="Pricing..." /> : null}</div>
+              <button
+                type="button"
+                onClick={() => setMode("price")}
+                className="h-[30px] px-3 text-[13px] border-0 cursor-pointer"
+                style={{
+                  borderLeft: "1px solid var(--rule)",
+                  backgroundColor: mode === "price" ? "var(--ink)" : "var(--sheet)",
+                  color: mode === "price" ? "var(--paper)" : "var(--ink)",
+                  fontWeight: mode === "price" ? 600 : 400,
+                }}
+              >
+                Yield from price
+              </button>
             </div>
-          </SectionBox>
+
+            <div className="grid grid-cols-12 gap-x-3 items-end">
+              <div className="col-span-5">
+                {mode === "yield" ? (
+                  <>
+                    <label htmlFor="input-yield" className="block text-[12px] mb-[3px]" style={{ color: "var(--muted)" }}>
+                      Yield to maturity
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="input-yield"
+                        type="number"
+                        step="0.001"
+                        value={yieldPct}
+                        onChange={(e) => setYieldPct(e.target.value)}
+                        className="w-full mono pr-6"
+                      />
+                      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[12px]" style={{ color: "var(--muted)" }}>
+                        %
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <label htmlFor="input-clean-price" className="block text-[12px] mb-[3px]" style={{ color: "var(--muted)" }}>
+                      Clean price (per 100)
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="input-clean-price"
+                        type="number"
+                        step="0.0001"
+                        value={cleanPrice}
+                        onChange={(e) => setCleanPrice(e.target.value)}
+                        className="w-full mono pr-10"
+                      />
+                      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[12px]" style={{ color: "var(--muted)" }}>
+                        /100
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="col-span-7 flex items-center gap-3">
+                <button type="submit" disabled={mutation.isPending} className="btn-primary">
+                  {mutation.isPending ? "Pricing..." : "Price bond"}
+                </button>
+                <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                  Enter to price
+                </span>
+              </div>
+            </div>
+          </div>
         </form>
 
-        <div className="space-y-3">
-          {apiBannerMsg ? (
-            <ErrorBanner
-              message={apiBannerMsg}
-              onRetry={apiErr instanceof ApiError && apiErr.isNetworkError ? () => mutation.mutate() : undefined}
-            />
-          ) : null}
-          <PriceResultTable result={result} />
-        </div>
+        <PriceResultTable
+          result={result}
+          isLoading={mutation.isPending}
+          errorMsg={apiBannerMsg ?? visibleErrors.valuation_date}
+          onRetry={apiErr instanceof ApiError && apiErr.isNetworkError ? () => mutation.mutate() : undefined}
+        />
       </div>
     </div>
   );

@@ -125,7 +125,7 @@ export function BatchScreen({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className="btn-primary text-[12px]"
+              className="btn-secondary"
               disabled={samplesLoading || !samplesData || mutation.isPending}
               onClick={handleRunSamples}
             >
@@ -133,7 +133,7 @@ export function BatchScreen({
             </button>
             <button
               type="button"
-              className="btn-secondary text-[12px]"
+              className="btn-secondary"
               disabled={!result}
               onClick={() => result && downloadResultsCsv(`batch-${result.valuation_date}.csv`, result)}
             >
@@ -195,11 +195,11 @@ export function BatchScreen({
           </div>
 
           {failedRows.length > 0 ? (
-            <div className="mb-4 p-3 panel" style={{ borderColor: "var(--danger)" }}>
+            <div className="mb-4 pt-2 text-[12px]" style={{ borderTop: "1px solid var(--border)" }}>
               <div className="text-[12.5px] font-semibold mb-1.5" style={{ color: "var(--danger)" }}>
                 Per-Bond Errors ({formatCount(failedRows.length)})
               </div>
-              <ul className="space-y-1 text-[12px] mono max-h-36 overflow-y-auto">
+              <ul className="space-y-1 text-[12px] mono max-h-36 overflow-y-auto" style={{ color: "var(--danger)" }}>
                 {failedRows.map((err) => (
                   <li key={err.index}>
                     #{err.index} <strong>{err.bond_id}</strong>: {err.error}

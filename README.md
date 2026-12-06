@@ -57,7 +57,7 @@ yubi-challenge-bond-pricing/
     api.py                    # Thin FastAPI routes, middleware, static UI mount
     __main__.py               # CLI: run-samples, bench
   tests/                      # Pytest + Hypothesis + QuantLib cross-check suite (73 tests)
-  frontend/                   # React 18 UI: Pricer, Cash Flows, Risk, Batch, Elasticity, Benchmarks (19 Vitest tests)
+  frontend/                   # React 18 UI: Pricer, Cash Flows, Risk, Batch, Elasticity, Benchmarks (20 Vitest tests)
 ```
 
 ## Architecture

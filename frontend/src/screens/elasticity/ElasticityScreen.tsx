@@ -200,7 +200,7 @@ export function ElasticityScreen({ termSheet, valuationDate, rateCurve }: Elasti
               </label>
               <input id="el-targets" type="text" value={targetsText} onChange={(e) => setTargetsText(e.target.value)} className="w-full px-2 py-1 text-[13px] mono" />
             </div>
-            <button type="button" disabled={curveMutation.isPending} onClick={() => curveMutation.mutate()} className="btn-primary">
+            <button type="button" disabled={curveMutation.isPending} onClick={() => curveMutation.mutate()} className="btn-secondary">
               Compute trade-off curve
             </button>
             {curveMutation.isPending ? <InlineSpinner label="Solving..." /> : null}
@@ -209,7 +209,7 @@ export function ElasticityScreen({ termSheet, valuationDate, rateCurve }: Elasti
           {curveRes ? (
             <div className="mt-4 space-y-3">
               {curveRes.unreachable_targets.length > 0 ? (
-                <div className="p-2.5 panel text-[12px] mono" style={{ borderColor: "var(--danger)", color: "var(--danger)" }}>
+                <div className="py-1 text-[12.5px] mono" style={{ color: "var(--danger)" }}>
                   Unreachable targets: {curveRes.unreachable_targets.map((t) => formatDecimal(t, 2)).join(", ")}
                 </div>
               ) : null}

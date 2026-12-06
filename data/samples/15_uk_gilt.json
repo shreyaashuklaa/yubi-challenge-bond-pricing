@@ -1,0 +1,15 @@
+{
+  "id": "UK-GILT-2035",
+  "issuer": "UK Debt Management Office",
+  "currency": "GBP",
+  "face_value": 1000.0,
+  "issue_date": "2025-01-31",
+  "maturity_date": "2035-01-31",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.04375,
+  "frequency": 2,
+  "day_count": "ACT/ACT ICMA",
+  "business_day_convention": "Following",
+  "calendar": "UK",
+  "settlement_days": 1
+}

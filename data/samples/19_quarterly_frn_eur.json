@@ -1,0 +1,16 @@
+{
+  "id": "EU-FRN-2030",
+  "issuer": "Rheinland Bank AG",
+  "currency": "EUR",
+  "face_value": 1000.0,
+  "issue_date": "2025-09-20",
+  "maturity_date": "2030-09-20",
+  "coupon_type": "floating",
+  "coupon_rate": 0.0,
+  "spread": 0.0085,
+  "frequency": 4,
+  "day_count": "ACT/360",
+  "business_day_convention": "Modified Following",
+  "calendar": "TARGET",
+  "settlement_days": 2
+}

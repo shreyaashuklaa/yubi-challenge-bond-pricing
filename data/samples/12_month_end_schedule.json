@@ -1,0 +1,16 @@
+{
+  "id": "US-EOM-2031",
+  "issuer": "Metro Transit Authority",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2025-02-28",
+  "maturity_date": "2031-08-31",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.051,
+  "frequency": 2,
+  "day_count": "30/360 US",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1,
+  "end_of_month": true
+}

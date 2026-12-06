@@ -1,0 +1,15 @@
+{
+  "id": "US-ZERO-30Y-2055",
+  "issuer": "US Treasury Strip",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2025-06-15",
+  "maturity_date": "2055-06-15",
+  "coupon_type": "zero",
+  "coupon_rate": 0.0,
+  "frequency": 1,
+  "day_count": "ACT/ACT ISDA",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1
+}

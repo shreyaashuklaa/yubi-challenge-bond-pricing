@@ -1,0 +1,15 @@
+{
+  "id": "DE-BUND-NEG-2028",
+  "issuer": "Federal Republic of Germany",
+  "currency": "EUR",
+  "face_value": 1000.0,
+  "issue_date": "2021-08-15",
+  "maturity_date": "2028-08-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.0025,
+  "frequency": 1,
+  "day_count": "ACT/ACT ICMA",
+  "business_day_convention": "Following",
+  "calendar": "TARGET",
+  "settlement_days": 2
+}

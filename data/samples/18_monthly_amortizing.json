@@ -1,0 +1,15 @@
+{
+  "id": "US-MONTHLY-AMORT",
+  "issuer": "Oakwood Receivables",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2026-01-15",
+  "maturity_date": "2029-01-15",
+  "coupon_type": "amortizing",
+  "coupon_rate": 0.061,
+  "frequency": 12,
+  "day_count": "30/360 US",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1
+}

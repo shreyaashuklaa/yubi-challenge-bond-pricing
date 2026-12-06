@@ -1,0 +1,16 @@
+{
+  "id": "CORP-ODD-FIRST",
+  "issuer": "Meridian Tech Corp",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2026-03-10",
+  "maturity_date": "2031-01-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.053,
+  "frequency": 2,
+  "day_count": "ACT/ACT ICMA",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1,
+  "stub_convention": "short_front"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CORP-STEP-CALL-Q",
+  "issuer": "Vanguard Manufacturing",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2025-03-15",
+  "maturity_date": "2031-03-15",
+  "coupon_type": "step_up",
+  "coupon_rate": 0.048,
+  "frequency": 4,
+  "day_count": "30/360 US",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1,
+  "step_up_schedule": [
+    {
+      "effective_date": "2027-03-15",
+      "coupon_rate": 0.06
+    },
+    {
+      "effective_date": "2029-03-15",
+      "coupon_rate": 0.072
+    }
+  ],
+  "call_schedule": [
+    {
+      "call_date": "2028-03-15",
+      "call_price": 101.5
+    }
+  ]
+}

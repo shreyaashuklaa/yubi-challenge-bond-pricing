@@ -1,0 +1,16 @@
+{
+  "id": "CORP-ODD-LAST",
+  "issuer": "Atlas Logistics PLC",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2025-01-15",
+  "maturity_date": "2030-10-01",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.049,
+  "frequency": 2,
+  "day_count": "30E/360",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1,
+  "stub_convention": "short_back"
+}

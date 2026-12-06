@@ -1,0 +1,15 @@
+{
+  "id": "IN-NCD-AAA-2029",
+  "issuer": "HDFC Infra Finance Ltd",
+  "currency": "INR",
+  "face_value": 1000.0,
+  "issue_date": "2024-07-01",
+  "maturity_date": "2029-07-01",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.0825,
+  "frequency": 1,
+  "day_count": "ACT/365",
+  "business_day_convention": "Following",
+  "calendar": "IN",
+  "settlement_days": 1
+}

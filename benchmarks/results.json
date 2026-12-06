@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "valuation_date": "2026-12-05",
+  "total_benchmark_sec": 29.577,
+  "machine_info": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.12.14",
+    "numpy_version": "2.5.5"
+  },
+  "single_bond_latency": {
+    "sample_size": 500,
+    "price_decimal": {
+      "p50_ms": 1.8237,
+      "p95_ms": 6.6506,
+      "p99_ms": 9.6222
+    },
+    "yield_decimal": {
+      "p50_ms": 10.967,
+      "p95_ms": 42.0403,
+      "p99_ms": 59.5074
+    }
+  },
+  "throughput": {
+    "1000": {
+      "price_elapsed_sec": 0.0603,
+      "price_bonds_per_sec": 16585.9,
+      "yield_elapsed_sec": 0.1078,
+      "yield_bonds_per_sec": 9273.4
+    },
+    "10000": {
+      "price_elapsed_sec": 0.8509,
+      "price_bonds_per_sec": 11752.0,
+      "yield_elapsed_sec": 0.8247,
+      "yield_bonds_per_sec": 12125.3
+    },
+    "100000": {
+      "price_elapsed_sec": 8.8089,
+      "price_bonds_per_sec": 11352.1,
+      "yield_elapsed_sec": 8.6022,
+      "yield_bonds_per_sec": 11625.0
+    }
+  },
+  "scalar_vs_vectorized_500": {
+    "sample_size": 500,
+    "scalar_price_sec": 1.2159,
+    "vectorized_price_sec": 0.0358,
+    "price_speedup_x": 33.98,
+    "scalar_yield_sec": 7.4158,
+    "vectorized_yield_sec": 0.0435,
+    "yield_speedup_x": 170.42
+  },
+  "solver_iterations_100k": {
+    "converged": 100000,
+    "total": 100000,
+    "min": 1,
+    "p50": 4.0,
+    "p95": 5.0,
+    "max": 6,
+    "mean": 3.728
+  }
+}

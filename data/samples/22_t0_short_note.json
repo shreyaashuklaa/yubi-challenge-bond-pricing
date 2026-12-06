@@ -1,0 +1,15 @@
+{
+  "id": "US-T0-SHORT-2027",
+  "issuer": "Prime Liquidity Corp",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2026-06-15",
+  "maturity_date": "2027-06-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.044,
+  "frequency": 4,
+  "day_count": "ACT/360",
+  "business_day_convention": "Following",
+  "calendar": "US",
+  "settlement_days": 0
+}

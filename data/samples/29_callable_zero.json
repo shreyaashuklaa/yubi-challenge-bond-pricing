@@ -1,0 +1,25 @@
+{
+  "id": "US-CALL-ZERO-2032",
+  "issuer": "Redwood Capital",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2024-06-15",
+  "maturity_date": "2032-06-15",
+  "coupon_type": "zero",
+  "coupon_rate": 0.0,
+  "frequency": 1,
+  "day_count": "ACT/365",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 1,
+  "call_schedule": [
+    {
+      "call_date": "2028-06-15",
+      "call_price": 88.0
+    },
+    {
+      "call_date": "2030-06-15",
+      "call_price": 94.0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "valuation_date": "2026-12-05",
+  "rate_curve": {
+    "points": [
+      {
+        "tenor_years": 0.25,
+        "rate": 0.039
+      },
+      {
+        "tenor_years": 1.0,
+        "rate": 0.04
+      },
+      {
+        "tenor_years": 2.0,
+        "rate": 0.0415
+      },
+      {
+        "tenor_years": 5.0,
+        "rate": 0.0435
+      },
+      {
+        "tenor_years": 10.0,
+        "rate": 0.046
+      },
+      {
+        "tenor_years": 30.0,
+        "rate": 0.0485
+      }
+    ]
+  },
+  "yields": {
+    "IN-GSEC-2034": 0.0685,
+    "IN-NCD-AAA-2029": 0.081,
+    "US-ZERO-2028": 0.0425,
+    "CORP-STEPUP-2031": 0.056,
+    "INFRA-AMORT-2032": 0.0775,
+    "BANK-FRN-2029": 0.0545,
+    "UTIL-CALL-2033": 0.048,
+    "DE-BUND-NEG-2028": -0.0045,
+    "US-UST-40Y-2066": 0.049,
+    "US-MAT-TOMORROW": 0.041,
+    "CA-LEAP-2028": 0.0435,
+    "US-EOM-2031": 0.05,
+    "CORP-ODD-FIRST": 0.0515,
+    "CORP-ODD-LAST": 0.0525,
+    "UK-GILT-2035": 0.045,
+    "EU-LONG-FRONT": 0.031,
+    "US-LONG-BACK": 0.054,
+    "US-MONTHLY-AMORT": 0.06,
+    "EU-FRN-2030": 0.0495,
+    "HY-CALL-2031": 0.064,
+    "EU-T3-2033": 0.0305,
+    "US-T0-SHORT-2027": 0.0455,
+    "UK-PREC-2030": 0.0535,
+    "IN-FOLLOW-2031": 0.073,
+    "US-UNADJ-2036": 0.042,
+    "US-ZERO-30Y-2055": 0.0475,
+    "IN-STEPUP-2033": 0.076,
+    "CORP-DEEP-DISC": 0.115,
+    "US-CALL-ZERO-2032": 0.048,
+    "CORP-STEP-CALL-Q": 0.052
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "US-ZERO-2028",
+  "issuer": "US Treasury Strip",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2024-05-15",
+  "maturity_date": "2028-05-15",
+  "coupon_type": "zero",
+  "coupon_rate": 0.0,
+  "frequency": 2,
+  "day_count": "ACT/ACT ISDA",
+  "business_day_convention": "Following",
+  "calendar": "US",
+  "settlement_days": 1
+}

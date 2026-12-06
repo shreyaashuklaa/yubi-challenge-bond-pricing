@@ -1,0 +1,15 @@
+{
+  "id": "EU-T3-2033",
+  "issuer": "Nordic Investment Bank",
+  "currency": "EUR",
+  "face_value": 1000.0,
+  "issue_date": "2023-11-15",
+  "maturity_date": "2033-11-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.029,
+  "frequency": 1,
+  "day_count": "30E/360",
+  "business_day_convention": "Modified Following",
+  "calendar": "TARGET",
+  "settlement_days": 3
+}

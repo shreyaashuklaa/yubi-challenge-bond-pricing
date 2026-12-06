@@ -1,0 +1,29 @@
+{
+  "id": "IN-STEPUP-2033",
+  "issuer": "RBI Sovereign Retail",
+  "currency": "INR",
+  "face_value": 1000.0,
+  "issue_date": "2025-01-01",
+  "maturity_date": "2033-01-01",
+  "coupon_type": "step_up",
+  "coupon_rate": 0.065,
+  "frequency": 2,
+  "day_count": "ACT/ACT ISDA",
+  "business_day_convention": "Following",
+  "calendar": "IN",
+  "settlement_days": 1,
+  "step_up_schedule": [
+    {
+      "effective_date": "2027-01-01",
+      "coupon_rate": 0.0725
+    },
+    {
+      "effective_date": "2029-01-01",
+      "coupon_rate": 0.08
+    },
+    {
+      "effective_date": "2031-01-01",
+      "coupon_rate": 0.085
+    }
+  ]
+}

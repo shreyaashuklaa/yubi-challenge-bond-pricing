@@ -1,0 +1,15 @@
+{
+  "id": "UK-PREC-2030",
+  "issuer": "Thames Water Utilities",
+  "currency": "GBP",
+  "face_value": 1000.0,
+  "issue_date": "2024-03-31",
+  "maturity_date": "2030-03-31",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.0525,
+  "frequency": 2,
+  "day_count": "ACT/365",
+  "business_day_convention": "Preceding",
+  "calendar": "UK",
+  "settlement_days": 1
+}

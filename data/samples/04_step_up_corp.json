@@ -1,0 +1,25 @@
+{
+  "id": "CORP-STEPUP-2031",
+  "issuer": "Northstar Energy Inc",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2024-01-15",
+  "maturity_date": "2031-01-15",
+  "coupon_type": "step_up",
+  "coupon_rate": 0.045,
+  "frequency": 2,
+  "day_count": "30/360 US",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 2,
+  "step_up_schedule": [
+    {
+      "effective_date": "2027-01-15",
+      "coupon_rate": 0.055
+    },
+    {
+      "effective_date": "2029-01-15",
+      "coupon_rate": 0.065
+    }
+  ]
+}

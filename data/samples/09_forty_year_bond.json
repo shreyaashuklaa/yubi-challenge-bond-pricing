@@ -1,0 +1,15 @@
+{
+  "id": "US-UST-40Y-2066",
+  "issuer": "US Treasury",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2026-05-15",
+  "maturity_date": "2066-05-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.0475,
+  "frequency": 2,
+  "day_count": "ACT/ACT ICMA",
+  "business_day_convention": "Following",
+  "calendar": "US",
+  "settlement_days": 1
+}

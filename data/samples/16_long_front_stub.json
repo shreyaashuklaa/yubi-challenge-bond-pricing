@@ -1,0 +1,16 @@
+{
+  "id": "EU-LONG-FRONT",
+  "issuer": "EuroGrid SA",
+  "currency": "EUR",
+  "face_value": 1000.0,
+  "issue_date": "2025-10-15",
+  "maturity_date": "2032-01-15",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.032,
+  "frequency": 1,
+  "day_count": "30E/360",
+  "business_day_convention": "Modified Following",
+  "calendar": "TARGET",
+  "settlement_days": 2,
+  "stub_convention": "long_front"
+}

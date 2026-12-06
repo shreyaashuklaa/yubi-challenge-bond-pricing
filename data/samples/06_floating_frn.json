@@ -1,0 +1,16 @@
+{
+  "id": "BANK-FRN-2029",
+  "issuer": "Pacific Coast Bank",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2025-03-15",
+  "maturity_date": "2029-03-15",
+  "coupon_type": "floating",
+  "coupon_rate": 0.0,
+  "spread": 0.0125,
+  "frequency": 4,
+  "day_count": "ACT/360",
+  "business_day_convention": "Modified Following",
+  "calendar": "US",
+  "settlement_days": 2
+}

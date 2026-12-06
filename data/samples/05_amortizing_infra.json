@@ -1,0 +1,33 @@
+{
+  "id": "INFRA-AMORT-2032",
+  "issuer": "National Highway SPV",
+  "currency": "INR",
+  "face_value": 1000.0,
+  "issue_date": "2025-01-15",
+  "maturity_date": "2032-01-15",
+  "coupon_type": "amortizing",
+  "coupon_rate": 0.079,
+  "frequency": 1,
+  "day_count": "ACT/365",
+  "business_day_convention": "Modified Following",
+  "calendar": "IN",
+  "settlement_days": 1,
+  "amortization_schedule": [
+    {
+      "date": "2028-01-15",
+      "principal_pct": 0.2
+    },
+    {
+      "date": "2029-01-15",
+      "principal_pct": 0.2
+    },
+    {
+      "date": "2030-01-15",
+      "principal_pct": 0.2
+    },
+    {
+      "date": "2031-01-15",
+      "principal_pct": 0.2
+    }
+  ]
+}

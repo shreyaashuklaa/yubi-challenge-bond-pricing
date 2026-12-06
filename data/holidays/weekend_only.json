@@ -1,0 +1,9 @@
+{
+  "name": "WEEKEND_ONLY",
+  "description": "Weekend-only calendar (no public holidays)",
+  "weekend_days": [
+    5,
+    6
+  ],
+  "holidays": []
+}

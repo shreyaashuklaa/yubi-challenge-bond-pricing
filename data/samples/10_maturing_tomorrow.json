@@ -1,0 +1,15 @@
+{
+  "id": "US-MAT-TOMORROW",
+  "issuer": "Short Funding LLC",
+  "currency": "USD",
+  "face_value": 1000.0,
+  "issue_date": "2021-12-06",
+  "maturity_date": "2026-12-06",
+  "coupon_type": "fixed",
+  "coupon_rate": 0.035,
+  "frequency": 2,
+  "day_count": "ACT/365",
+  "business_day_convention": "Unadjusted",
+  "calendar": "weekend_only",
+  "settlement_days": 0
+}

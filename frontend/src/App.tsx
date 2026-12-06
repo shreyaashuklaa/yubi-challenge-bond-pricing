@@ -5,6 +5,7 @@ import { Layout, NAV_ITEMS, type NavTab } from "./components/Layout";
 import { EmptyState } from "./components/StatusViews";
 import { BatchScreen } from "./screens/batch/BatchScreen";
 import { CashFlowsScreen } from "./screens/cashflows/CashFlowsScreen";
+import { ElasticityScreen } from "./screens/elasticity/ElasticityScreen";
 import { PricerScreen } from "./screens/pricer/PricerScreen";
 import { RiskScreen } from "./screens/risk/RiskScreen";
 import type { BondTermSheet } from "./types/api";
@@ -134,6 +135,12 @@ export function App() {
           rateCurve={samplesQuery.data?.rate_curve ?? null}
           samplesData={samplesQuery.data}
           samplesLoading={samplesQuery.isLoading}
+        />
+      ) : activeTab === "elasticity" ? (
+        <ElasticityScreen
+          termSheet={termSheet}
+          valuationDate={valuationDate}
+          rateCurve={samplesQuery.data?.rate_curve ?? null}
         />
       ) : (
         <EmptyState message={`${currentNav.label} screen is queued next.`} />

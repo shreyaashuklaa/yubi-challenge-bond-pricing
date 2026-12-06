@@ -44,7 +44,7 @@ def load_settings() -> Settings:
         ),
         max_batch_size=int(os.getenv("BONDENGINE_MAX_BATCH_SIZE", "100000")),
         max_elasticity_points=int(os.getenv("BONDENGINE_MAX_ELASTICITY_POINTS", "10000")),
-        max_body_bytes=int(os.getenv("BONDENGINE_MAX_BODY_BYTES", str(50 * 1024 * 1024))),
+        max_body_bytes=int(os.getenv("BONDENGINE_MAX_BODY_BYTES", str(100 * 1024 * 1024))),
         cors_origins=cors_origins,
         invariant_seed=int(os.getenv("BONDENGINE_INVARIANT_SEED", "42")),
     )

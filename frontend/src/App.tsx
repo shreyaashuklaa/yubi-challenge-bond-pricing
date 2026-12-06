@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, fetchSamples } from "./api/client";
 import { Layout, NAV_ITEMS, type NavTab } from "./components/Layout";
 import { EmptyState } from "./components/StatusViews";
+import { BatchScreen } from "./screens/batch/BatchScreen";
 import { CashFlowsScreen } from "./screens/cashflows/CashFlowsScreen";
 import { PricerScreen } from "./screens/pricer/PricerScreen";
 import { RiskScreen } from "./screens/risk/RiskScreen";
@@ -126,6 +127,13 @@ export function App() {
           ytmInput={ytm}
           onChangeYtmInput={setYtm}
           rateCurve={samplesQuery.data?.rate_curve ?? null}
+        />
+      ) : activeTab === "batch" ? (
+        <BatchScreen
+          valuationDate={valuationDate}
+          rateCurve={samplesQuery.data?.rate_curve ?? null}
+          samplesData={samplesQuery.data}
+          samplesLoading={samplesQuery.isLoading}
         />
       ) : (
         <EmptyState message={`${currentNav.label} screen is queued next.`} />

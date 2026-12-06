@@ -43,7 +43,7 @@ export function ElasticityScreen({ termSheet, valuationDate, rateCurve }: Elasti
   const [model, setModel] = useState<"constant_elasticity" | "linear">("constant_elasticity");
   const [rangeMin, setRangeMin] = useState("90");
   const [rangeMax, setRangeMax] = useState("110");
-  const [targetsText, setTargetsText] = useState("40000, 46000, 52000, 60000");
+  const [targetsText, setTargetsText] = useState("450000, 500000, 550000, 650000");
   const [formErr, setFormErr] = useState<string | null>(null);
   const [observed, setObserved] = useState<Array<{ price: number; volume: number }>>([]);
   const [fitRes, setFitRes] = useState<ElasticityFitResponse | null>(null);

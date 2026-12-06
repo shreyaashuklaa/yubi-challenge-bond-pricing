@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, fetchSamples } from "./api/client";
 import { Layout, NAV_ITEMS, type NavTab } from "./components/Layout";
-import { EmptyState } from "./components/StatusViews";
 import { BatchScreen } from "./screens/batch/BatchScreen";
+import { BenchmarksScreen } from "./screens/benchmarks/BenchmarksScreen";
 import { CashFlowsScreen } from "./screens/cashflows/CashFlowsScreen";
 import { ElasticityScreen } from "./screens/elasticity/ElasticityScreen";
 import { PricerScreen } from "./screens/pricer/PricerScreen";
@@ -143,7 +143,7 @@ export function App() {
           rateCurve={samplesQuery.data?.rate_curve ?? null}
         />
       ) : (
-        <EmptyState message={`${currentNav.label} screen is queued next.`} />
+        <BenchmarksScreen valuationDate={valuationDate} />
       )}
     </Layout>
   );
